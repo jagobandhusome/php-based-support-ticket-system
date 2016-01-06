@@ -1,0 +1,139 @@
+            body {
+            font-family: 'Source Sans Pro', sans-serif;
+            color:#000 !important;
+            background: #50a3a2 !important;
+            width: 100%;
+            height: 100%;
+            }
+            #gridView
+            {
+                margin: auto auto;
+                width: auto;
+            }
+            #gridView .header
+            {
+                height:30px;
+                width: auto;
+                padding-left: 20px;
+                font-size: 15px;
+                color: red;/*#039*/
+                background: #b9c9fe;
+                border-top: 4px solid #aabcfe;
+            }
+            #gridView .header select
+            {
+                width:50px;
+            }
+            #gridView .header span
+            {
+                padding-left:350px;
+            }
+            #gridView .header span input
+            {
+                border:3px solid #aabcfe;
+            }
+            .search
+            {
+                font-style: italic;
+                color: gray;
+                margin-left:0px;
+            }
+            .search-margin{
+                margin-left: 380px;
+            }
+
+            .print{
+                font-size: 20px;
+                font-weight: bold;
+                float: right;
+                margin-right: 10px;
+                color: #d35400;
+                padding:0px 5px 0px 5px;
+                text-decoration: none;
+            }
+            .grid-caption{
+                color: Window !important;
+                font-size: 20px;
+            }
+            #tableWrap table
+            {
+                width:auto;
+                font-family: "Lucida Sans Unicode", "Lucida Grande", Sans-Serif;
+                font-size: 12px;
+                text-align: left;
+                border-collapse: collapse;
+                clear: both;
+            }
+            #tableWrap table th
+            {
+                clear: both;
+                font-size: 12px;
+                font-weight: normal;
+                padding: 5px 10px;
+                background: #50a3a2;
+                border-top: 4px solid #aabcfe;
+                border-bottom: 1px solid #fff;
+              }
+            /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+ * DataTables sorting
+            */
+
+            #tableWrap table tr .sorting_asc {
+                background:#b9c9fe url('images/sort_asc.png') no-repeat center right;
+            }
+
+            #tableWrap table tr .sorting_desc {
+                background: #b9c9fe url('images/sort_desc.png') no-repeat center right;
+            }
+
+            #tableWrap table tr .sorting {
+                background: #b9c9fe url('images/sort_both.png') no-repeat center right;
+            }
+
+            #tableWrap table tr .sorting_asc_disabled {
+                background: #b9c9fe url('images/sort_asc_disabled.png') no-repeat center right;
+            }
+
+            #tableWrap table tr .sorting_desc_disabled {
+                background:#b9c9fe url('images/sort_desc_disabled.png') no-repeat center right;
+            }
+            #tableWrap table td
+            {   
+                padding: 10px;
+                background: #e8edff;
+                border-bottom: 1px solid #fff;
+                color: #669;
+                border-top: 1px solid transparent;
+            }
+            #tableWrap table td a
+            {
+                color: #669;
+            }
+            #tableWrap table tr:hover td
+            {
+                background: #d0dafd;
+                color: #339;
+            }
+            #tableWrap table a:hover
+            {
+                text-decoration: none;
+                color: #339;
+            }
+
+            #tableWrap .pg_class
+            {
+                width:auto;
+                font-size: 15px;
+                font-weight: bold;
+                background: #b9c9fe;
+                padding-left: 40%;
+                border-bottom: 4px solid #aabcfe;
+                border-top: 1px solid #fff;
+                color: #039;
+            }
+            #load
+            {
+                font-size: 11px;
+                background-color: #000;
+                color: #000;
+            }
