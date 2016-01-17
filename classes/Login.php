@@ -2,7 +2,7 @@
 class Login{
 
 	public static $_login_page_front = "?page=index";
-	public static $_dashboard_front = "/finittra/?page=insert";
+	public static $_dashboard_front = "?page=insert";
 	public static $_login_front = "";
 	public static $_valid_login = "valid";
 
