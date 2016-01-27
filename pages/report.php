@@ -1,4 +1,9 @@
-<?php require_once("_header.php");?>
+<?php
+    Login::restrictFront(); 
+
+    require_once("_header.php");
+
+?>
     <script type="text/javascript" src="scripts/jquery.min.js"></script>
 
     <script type="text/javascript" src="scripts/tableScript.js"></script>
@@ -27,7 +32,8 @@
                 array("Satus","problem-status",Type::Label,""),
                 array("Reported To","reported",Type::Label,""),
                 array("Email","email",Type::Label,""),
-                array("Disposal","disposal",Type::Label,"")
+                array("Disposal","disposal",Type::Label,""),
+                array("Entry by", "by",Type::Label,"")
                 //array("comments","comments",Type::Label,""),
                 //array("yes/no","",Type::CheckBox,"")
         );
