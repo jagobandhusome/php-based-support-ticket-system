@@ -1,9 +1,9 @@
 <?php
 class Dbase{
 	public $_host = "localhost";
-	public $_user = "root";
-	public $_pass = "";
-	public $dbname = "support_database";
+	public $_user = "mistbd_support";
+	public $_pass = "P+EK8r?y.*D#";
+	public $dbname = "mistbd_support";
 
 
 	public $_dbcon = false;

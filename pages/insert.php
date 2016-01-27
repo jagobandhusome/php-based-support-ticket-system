@@ -15,7 +15,8 @@ if($objForm->isPost('username')) {
 		'datetime-local-solve',
 		'problem-status',
 		'reported',
-		'disposal'
+		'disposal',
+		'email'
 	);
 
 	$objValid->_required = array(
@@ -39,7 +40,7 @@ if($objForm->isPost('username')) {
 
 		
 		if($objUser->addUser($objValid->_posts, $objForm->getPost('username'))) {			
-			Helper::redirect('?page=registered');
+			Helper::redirect('?page=inserted');
 		} else {
 			echo "Error";
 		}
