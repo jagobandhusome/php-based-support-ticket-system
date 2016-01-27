@@ -17,9 +17,7 @@ if($objForm->isPost('username')) {
 		'problem-status',
 		'reported',
 		'disposal',
-		'email',
-		'entrytime',
-		'by'
+		'email'
 	);
 
 	$objValid->_required = array(
@@ -32,13 +30,15 @@ if($objForm->isPost('username')) {
 		'problem-status'
 	);
 
-	$objValid->_special = array(
+	/*$objValid->_special = array(
 		'email' => 'email'
-	);
+	);*/
 
 	if($objValid->isValid()) {
-		$objValid->_posts['entrytime'] = time();
-		$objValid->_posts['by'] =  $objUser->getById($_SESSION['id']);
+		$presentUser = $objUser->getById($_SESSION['id']);
+		$objValid->_posts['entry-by'] = $presentUser['full-name'];
+		$objValid->_posts['entrytime'] = date("h:i:sa");
+		
 
 		//print_r($objValid->_posts);
 
