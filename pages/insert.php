@@ -1,9 +1,12 @@
 <?php  
 Login::restrictFront();
 
+
 $objForm = new Form();
 $objValid = new Validation($objForm);
 $objUser = new User();
+
+$presentUser = $objUser->getById($_SESSION['id']);
 
 if($objForm->isPost('username')) {
 	$objValid->_expected = array(
@@ -35,7 +38,6 @@ if($objForm->isPost('username')) {
 	);*/
 
 	if($objValid->isValid()) {
-		$presentUser = $objUser->getById($_SESSION['id']);
 		$objValid->_posts['entry-by'] = $presentUser['full-name'];
 		$objValid->_posts['entrytime'] = date("h:i:sa");
 		
@@ -72,8 +74,10 @@ if($objForm->isPost('username')) {
 				<li></li>
 				<li></li>
 				<li></li>
-			</ul>
+			</ul><div class="logged-in-as myButton">
+				<?php echo 'You are logged in as: '.$presentUser['full-name'];?>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="?page=logout" class="myRedButton">Logout</a></div>
 			<div class="container">
+				
 				<form action="" method="post" name="insert-complain" enctype="multipart/form-data">		    
 				    <table align="centre">
 					    <tr>
@@ -179,13 +183,13 @@ if($objForm->isPost('username')) {
 
 				        <tr>
 					        <td>
-					        	  <input type="submit" value="Submit" />
+					        	  <input class="mySubmitButton" type="submit" value="Submit" />
 					        </td>
 					        <td>
-					        	  <input type="reset" value="Reset" />
+					        	  <input class="myRedButton" type="reset" value="Reset" />
 					       	</td>
 					       	<td>			     
-							      <input type="button" value="View Report"  onclick="window.location.href='?page=report'"/>
+							      <input class="myReportButton" type="button" value="View Report"  onclick="window.location.href='?page=report'"/>
 							</td>
 
 				        </tr>

@@ -83,6 +83,14 @@ public function addUser($params = null, $username) {
 	}
 	
 
+	public function getUser($id = null) {
+        if (!empty($id)) {
+            $sql = "SELECT * FROM `{$this->_table}`
+                    WHERE `id` = '".$this->db->escape($id)."'";
+            return $this->db->fetchOne($sql);
+        }
+    }
+
 	function getUserIP(){
 	    $client  = @$_SERVER['HTTP_CLIENT_IP'];
 	    $forward = @$_SERVER['HTTP_X_FORWARDED_FOR'];
