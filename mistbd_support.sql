@@ -3,7 +3,7 @@
 -- http://www.phpmyadmin.net
 --
 -- Host: localhost
--- Generation Time: Jan 27, 2016 at 04:39 AM
+-- Generation Time: Jan 28, 2016 at 06:48 AM
 -- Server version: 5.5.42-37.1
 -- PHP Version: 5.4.23
 
@@ -19,23 +19,6 @@ SET time_zone = "+00:00";
 --
 -- Database: `mistbd_support`
 --
-
--- --------------------------------------------------------
-
---
--- Table structure for table `administrator`
---
-
-CREATE TABLE IF NOT EXISTS `administrator` (
-  `id` int(11) NOT NULL,
-  `name` varchar(20) NOT NULL,
-  `office-id` varchar(6) NOT NULL,
-  `email` varchar(30) NOT NULL,
-  `designation` varchar(15) NOT NULL,
-  `mobile` int(15) NOT NULL,
-  `password` varchar(200) NOT NULL,
-  `active` tinyint(1) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 -- --------------------------------------------------------
 
@@ -56,19 +39,25 @@ CREATE TABLE IF NOT EXISTS `information` (
   `reported` varchar(30) NOT NULL,
   `disposal` varchar(200) NOT NULL,
   `email` varchar(30) NOT NULL,
-  `by` int(2) NOT NULL,
-  `entrytime` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-) ENGINE=InnoDB AUTO_INCREMENT=28 DEFAULT CHARSET=latin1;
+  `entry-by` varchar(40) NOT NULL,
+  `entrytime` time NOT NULL
+) ENGINE=InnoDB AUTO_INCREMENT=21 DEFAULT CHARSET=latin1;
 
 --
 -- Dumping data for table `information`
 --
 
-INSERT INTO `information` (`id`, `username`, `problem`, `location`, `datetime-local`, `mnumber`, `intercom`, `datetime-local-solve`, `problem-status`, `reported`, `disposal`, `email`, `by`, `entrytime`) VALUES
-(24, 'Mej Robiul Islam', 'IP Problem', 'Admin Name Dept', '0016-01-26 11:21:00', 1769024092, 4092, '2016-01-26 11:23:00', 'Solved', 'Rashed', 'no', 'mrabi77@yahoo.com', 0, '0000-00-00 00:00:00'),
-(25, 'Lec Afrin', 'Cable 10 M, New Conection', 'NSE Dept', '2016-01-26 10:10:00', 1675612885, 1, '2016-01-26 10:05:00', 'Solved', 'Rashed', 'no', 'r2@gmail.com', 0, '0000-00-00 00:00:00'),
-(26, 'Cornel Salauddin Sir', 'Laptop Wifi Device hang', 'Tower-2/7 (offi', '2016-01-26 02:30:00', 1769024188, 1, '2016-01-26 03:26:00', 'Solved', 'Rashed', 'no', 'r@gmail.com', 0, '0000-00-00 00:00:00'),
-(27, 'Lef Cor Hasnain', 'Faceplate problem', 'Polash- E-10/2', '2016-01-27 16:28:00', 1535793093, 0, '2016-01-27 16:20:00', 'Solved', 'Rashed', '', 'shudha86@gmail.com', 0, '0000-00-00 00:00:00');
+INSERT INTO `information` (`id`, `username`, `problem`, `location`, `datetime-local`, `mnumber`, `intercom`, `datetime-local-solve`, `problem-status`, `reported`, `disposal`, `email`, `entry-by`, `entrytime`) VALUES
+(1, 'Mej Robiul Islam', 'IP Problem', 'Admin Bldg NAME', '0016-01-26 11:21:00', 1769024092, 4092, '2016-01-26 11:23:00', 'Solved', 'Rashed', 'Solved', 'mrabi77@yahoo.com', 'Rashed', '12:14:04'),
+(2, 'Lec Afrin', 'Cable 10 M, New Conection', 'NSE Dept', '2016-01-26 10:10:00', 1675612885, 0, '2016-01-26 10:05:00', 'Solved', 'Mannan Khan', 'Solved', 'r2@gmail.com', 'Rashed', '12:14:27'),
+(3, 'Col Salauddin Sir', 'Laptop Wifi Device hang', 'Tower-2/7', '2016-01-26 02:30:00', 1769024188, 500, '2016-01-26 03:26:00', 'Solved', 'Shome', 'Solved', 'r@gmail.com', 'Rashed', '12:15:01'),
+(4, 'Lt Col Hasnain', 'Faceplate problem', 'Polash- E-10/2', '2016-01-27 16:28:00', 1535793093, 0, '2016-01-27 16:20:00', 'Solved', 'Mannan Khan', 'Solved', 'shudha86@gmail.com', 'Rashed', '12:13:49'),
+(5, 'Sadiya Foreigner', 'New Connection with router', 'Osmani Female R', '2016-01-27 15:20:00', 1733347749, 0, '2016-01-27 15:40:00', 'Solved', 'Shome', 'Solved', 'r2@gmail.com', 'Rashed', '12:14:10'),
+(6, 'Col Mahmud', 'Desktop New Connection', 'Tagor 1st Floor', '2016-01-27 16:10:00', 1713255399, 0, '2016-01-27 16:40:00', 'Solved', 'Shome', 'Solved', 'r2@gmail.com', 'Rashed', '12:14:15'),
+(7, 'Capt Elahi', 'Conference Room Laptop Internet set', 'Admin Bldg', '2016-01-28 20:20:00', 1790198805, 0, '2016-01-28 20:40:00', 'Solved', 'Shome', '', 'r@gmail.com', 'Rashed', '10:15:10'),
+(8, 'Commandant', 'internet check', 'Office', '2016-01-28 08:00:00', 1700000000, 0, '2016-01-28 08:00:00', 'Solved', '', '', 'jewel.rana56@yahoo.com', 'Jewel', '10:10:12'),
+(9, 'Maj Shaharin jerin', 'User & password', 'Polash E4/1', '2016-01-28 23:30:00', 1730027421, 0, '2016-01-28 12:00:00', 'Solved', 'Mannan Khan', 'Solved', 'jewel.rana56@yahoo.com', 'Jewel', '12:15:10'),
+(10, 'Maj Riasat', 'Desktop Computer Restart Automatically', 'Admin Bldg 2nd ', '2016-01-28 14:30:00', 1713371804, 0, '2016-01-28 14:45:00', 'User unavailable', 'Azmol Sir', 'Room Was locked and called user but he told me for  Next Sunday', '', 'Jagobandhu Some', '06:03:51');
 
 -- --------------------------------------------------------
 
@@ -126,12 +115,6 @@ INSERT INTO `users` (`id`, `username`, `password`, `active`, `email`, `mobile-no
 --
 
 --
--- Indexes for table `administrator`
---
-ALTER TABLE `administrator`
-  ADD PRIMARY KEY (`id`);
-
---
 -- Indexes for table `information`
 --
 ALTER TABLE `information`
@@ -154,15 +137,10 @@ ALTER TABLE `users`
 --
 
 --
--- AUTO_INCREMENT for table `administrator`
---
-ALTER TABLE `administrator`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
---
 -- AUTO_INCREMENT for table `information`
 --
 ALTER TABLE `information`
-  MODIFY `id` int(5) NOT NULL AUTO_INCREMENT,AUTO_INCREMENT=28;
+  MODIFY `id` int(5) NOT NULL AUTO_INCREMENT,AUTO_INCREMENT=21;
 --
 -- AUTO_INCREMENT for table `status`
 --

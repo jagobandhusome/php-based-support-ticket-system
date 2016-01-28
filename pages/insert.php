@@ -56,6 +56,8 @@ if($objForm->isPost('username')) {
 
 
 <?php require_once("_header.php");?>
+
+
 		
 
 	    <div class="wrapper">

@@ -39,8 +39,10 @@
                 //array("yes/no","",Type::CheckBox,"")
         );
         $gridview->setStyleID("gridView");
+        $gridview->setCellSpacing(2);
         $gridview->setGridProperties($gridProperties);
         $gridview->setPrintPage(TRUE);
         $gridview->show();
+
     
     include_once("_footer.php");  ?>

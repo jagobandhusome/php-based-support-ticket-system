@@ -53,11 +53,11 @@ class GridView extends Application{
     /**
      * @var string cellpadding table parameter
      */
-    private $cellPadding = "";
+    private $cellPadding = "2";
     /**
      * @var string cellspacing table parameter
      */
-    private $cellSpacing = "";
+    private $cellSpacing = "2";
     /**
      * @var string whether to sort the table as ascending or descending
      */
