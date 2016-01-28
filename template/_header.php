@@ -6,9 +6,9 @@
 <html >
 	<head>
     	<meta charset="UTF-8">
-    	<title>MIST Internet Complaint Assesment System</title>
+    	<title>MIST Internet Complaint Rigister</title>
      	<link rel="stylesheet" href="css/style.css">
-     	<link rel="stylesheet" href="css/form.css">     
+     	<link rel="stylesheet" href="css/form.css">    
   	</head>
 	<body>
 
