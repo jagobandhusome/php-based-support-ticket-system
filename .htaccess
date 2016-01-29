@@ -1,4 +1,9 @@
 RewriteEngine On
-RewriteRule ^([a-zA-Z0-9]+)$ root?page=$1
-RewriteRule ^([a-zA-Z0-9]+)/$ root?page=$1
-IndexIgnore *
+
+#RewriteRule ^$ index.php?page=login
+
+#RewriteRule ^([a-zA-Z0-9]+)$ index.php?page=insert
+#RewriteRule ^([a-zA-Z0-9]+)/$ index.php?page=insert
+
+#RewriteRule ^([a-zA-Z0-9]+)/([a-zA-Z0-9]+)$ index.php?page=$1&id=$2
+#RewriteRule ^([a-zA-Z0-9]+)/([a-zA-Z0-9]+)/$ index.php?page=$1&id=$2
