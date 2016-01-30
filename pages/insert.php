@@ -1,9 +1,6 @@
 <?php  
 Login::restrictFront();
-<<<<<<< HEAD
-=======
 
->>>>>>> 35a6efb5c85250bb6c9cd3e3792800e85eb607d9
 
 $objForm = new Form();
 $objValid = new Validation($objForm);
@@ -43,14 +40,14 @@ if($objForm->isPost('username')) {
 	);*/
 
 	if($objValid->isValid()) {
-<<<<<<< HEAD
+
 		$objValid->_posts['entrytime'] = time();
 		$objValid->_posts['by'] =  $objUser->getById($_SESSION['id']);
-=======
+
 		$objValid->_posts['entry-by'] = $presentUser['full-name'];
 		$objValid->_posts['entrytime'] = date("h:i:sa");
 		
->>>>>>> 35a6efb5c85250bb6c9cd3e3792800e85eb607d9
+
 
 		//print_r($objValid->_posts);
 
