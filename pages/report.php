@@ -33,12 +33,9 @@
                 array("Reported To","reported",Type::Label,""),
                 array("Email","email",Type::Label,""),
                 array("Disposal","disposal",Type::Label,""),
-<<<<<<< HEAD
                 array("Entry by", "by",Type::Label,"")
-=======
                 array("Entry by", "entry-by",Type::Label,""),
                 array("Entry Time", "entrytime",Type::Label,"")
->>>>>>> 35a6efb5c85250bb6c9cd3e3792800e85eb607d9
                 //array("comments","comments",Type::Label,""),
                 //array("yes/no","",Type::CheckBox,"")
         );
