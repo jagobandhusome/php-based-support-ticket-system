@@ -15,9 +15,9 @@
 			<br/>
 			<br/>
 			<br/>
-				<a href="?page=index" class="btn btn-primary btn-lg active" role="button">Home</a> ||
-				<a href="?page=insert" class="btn btn-primary btn-lg active" role="button">Insert New</a> || 
-				<a href="?page=report" class="btn btn-primary btn-lg active" role="button">View Report</a>
+				<a href="index" class="btn btn-primary btn-lg active" role="button">Home</a> ||
+				<a href="insert" class="btn btn-primary btn-lg active" role="button">Insert New</a> || 
+				<a href="report" class="btn btn-primary btn-lg active" role="button">View Report</a>
 
 				<!-- class="btn btn-primary btn-lg active" role="button" class="btn btn-primary btn-lg active" role="button" class="btn btn-primary btn-lg active" role="button" -->
 

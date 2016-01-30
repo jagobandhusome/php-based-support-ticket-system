@@ -20,9 +20,7 @@ if($objForm->isPost('username')) {
 		'problem-status',
 		'reported',
 		'disposal',
-		'email',
-		'entrytime',
-		'by'
+		'email'
 	);
 
 	$objValid->_required = array(
@@ -40,20 +38,15 @@ if($objForm->isPost('username')) {
 	);*/
 
 	if($objValid->isValid()) {
-
-		$objValid->_posts['entrytime'] = time();
-		$objValid->_posts['by'] =  $objUser->getById($_SESSION['id']);
-
 		$objValid->_posts['entry-by'] = $presentUser['full-name'];
 		$objValid->_posts['entrytime'] = date("h:i:sa");
 		
-
 
 		//print_r($objValid->_posts);
 
 		
 		if($objUser->addUser($objValid->_posts, $objForm->getPost('username'))) {			
-			Helper::redirect('?page=inserted');
+			Helper::redirect('/support/inserted');
 		} else {
 			echo "Error";
 		}
@@ -82,7 +75,7 @@ if($objForm->isPost('username')) {
 				<li></li>
 				<li></li>
 			</ul><div class="logged-in-as myButton">
-				<?php echo 'You are logged in as: '.$presentUser['full-name'];?>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="?page=logout" class="myRedButton">Logout</a></div>
+				<?php echo 'You are logged in as: '.$presentUser['full-name'];?>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="logout" class="myRedButton">Logout</a></div>
 			<div class="container">
 				
 				<form action="" method="post" name="insert-complain" enctype="multipart/form-data">		    
@@ -196,7 +189,7 @@ if($objForm->isPost('username')) {
 					        	  <input class="myRedButton" type="reset" value="Reset" />
 					       	</td>
 					       	<td>			     
-							      <input class="myReportButton" type="button" value="View Report"  onclick="window.location.href='?page=report'"/>
+							      <input class="myReportButton" type="button" value="View Report"  onclick="window.location.href='report'"/>
 							</td>
 
 				        </tr>
@@ -208,7 +201,7 @@ if($objForm->isPost('username')) {
 			</div>
 		</div>	
 	</div>
-    <script src='scripts/jquery-1.12.0.min.js'></script>
+    <script src='http://cdnjs.cloudflare.com/ajax/libs/jquery/2.1.3/jquery.min.js'></script>
     <script src="js/index.js"></script>
 
 

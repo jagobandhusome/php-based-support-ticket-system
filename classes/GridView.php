@@ -361,11 +361,11 @@ class GridView{
           if ($this->setPrintPage = TRUE) {
                 echo '<a class="myButton padding-over-write" href="javascript:window.print()">Print</a> ';
                 echo "&nbsp;&nbsp;";
-                echo '<a class="myReportButton padding-over-write" href="?page=index"> Home </a>';
+                echo '<a class="myReportButton padding-over-write" href="index"> Home </a>';
                 echo "&nbsp;&nbsp;";
-                echo '<a class="mySubmitButton padding-over-write" href="?page=insert"> Insert New  </a>';
+                echo '<a class="mySubmitButton padding-over-write" href="insert"> Insert New  </a>';
                 echo "&nbsp;&nbsp;";
-                echo '<a class="myRedButton padding-over-write" href="?page=logout"> Logout</a>';
+                echo '<a class="myRedButton padding-over-write" href="logout"> Logout</a>';
             }
         echo "<span> <input type=\"hidden\" id=\"url\" name=\"url\" value=\"$this->url\" /></span></div>";
     }

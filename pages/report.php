@@ -34,7 +34,7 @@
                 array("Email","email",Type::Label,""),
                 array("Disposal","disposal",Type::Label,""),
                 array("Entry by", "entry-by",Type::Label,""),
-                array("Entry Time", "entrytime",Type::Label,"")
+                array("Entry Time", "entrytime",Type::Label,""),
                 //array("comments","comments",Type::Label,""),
                 //array("yes/no","",Type::CheckBox,"")
         );
