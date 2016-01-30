@@ -3,7 +3,7 @@
 class Validation {
 	public $objForm;
 	public $_message = array(
-		'login' => '<b>Username or Password combination error</b>',
+		'login' => '<b>Username and Password combination error!</b>',
 		'first_name' => "Please provide your first name.",
 		'last_name' => "Please provide your last name.",
 		'email' =>  "Please provide your valid email",

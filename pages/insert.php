@@ -1,9 +1,15 @@
 <?php  
 Login::restrictFront();
+<<<<<<< HEAD
+=======
+
+>>>>>>> 35a6efb5c85250bb6c9cd3e3792800e85eb607d9
 
 $objForm = new Form();
 $objValid = new Validation($objForm);
 $objUser = new User();
+
+$presentUser = $objUser->getById($_SESSION['id']);
 
 if($objForm->isPost('username')) {
 	$objValid->_expected = array(
@@ -32,13 +38,19 @@ if($objForm->isPost('username')) {
 		'problem-status'
 	);
 
-	$objValid->_special = array(
+	/*$objValid->_special = array(
 		'email' => 'email'
-	);
+	);*/
 
 	if($objValid->isValid()) {
+<<<<<<< HEAD
 		$objValid->_posts['entrytime'] = time();
 		$objValid->_posts['by'] =  $objUser->getById($_SESSION['id']);
+=======
+		$objValid->_posts['entry-by'] = $presentUser['full-name'];
+		$objValid->_posts['entrytime'] = date("h:i:sa");
+		
+>>>>>>> 35a6efb5c85250bb6c9cd3e3792800e85eb607d9
 
 		//print_r($objValid->_posts);
 
@@ -56,6 +68,8 @@ if($objForm->isPost('username')) {
 
 
 <?php require_once("_header.php");?>
+
+
 		
 
 	    <div class="wrapper">
@@ -70,8 +84,10 @@ if($objForm->isPost('username')) {
 				<li></li>
 				<li></li>
 				<li></li>
-			</ul>
+			</ul><div class="logged-in-as myButton">
+				<?php echo 'You are logged in as: '.$presentUser['full-name'];?>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="?page=logout" class="myRedButton">Logout</a></div>
 			<div class="container">
+				
 				<form action="" method="post" name="insert-complain" enctype="multipart/form-data">		    
 				    <table align="centre">
 					    <tr>
@@ -177,13 +193,13 @@ if($objForm->isPost('username')) {
 
 				        <tr>
 					        <td>
-					        	  <input type="submit" value="Submit" />
+					        	  <input class="mySubmitButton" type="submit" value="Submit" />
 					        </td>
 					        <td>
-					        	  <input type="reset" value="Reset" />
+					        	  <input class="myRedButton" type="reset" value="Reset" />
 					       	</td>
 					       	<td>			     
-							      <input type="button" value="View Report"  onclick="window.location.href='?page=report'"/>
+							      <input class="myReportButton" type="button" value="View Report"  onclick="window.location.href='?page=report'"/>
 							</td>
 
 				        </tr>
@@ -195,7 +211,7 @@ if($objForm->isPost('username')) {
 			</div>
 		</div>	
 	</div>
-    <script src='http://cdnjs.cloudflare.com/ajax/libs/jquery/2.1.3/jquery.min.js'></script>
+    <script src='scripts/jquery-1.12.0.min.js'></script>
     <script src="js/index.js"></script>
 
 

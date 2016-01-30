@@ -359,9 +359,13 @@ class GridView{
         echo "<span class='search-margin'> Search:<input type=\"text\" class=\"search\" id=\"search\" name=\"search\" /></span>";
 
           if ($this->setPrintPage = TRUE) {
-                echo '<a class="print" HREF="javascript:window.print()">Print</a>';
-                echo '<a href="?page=index" class="print" role="button">Home</a>';
-                echo '<a href="?page=insert" class="print" role="button">Insert New</a>';
+                echo '<a class="myButton padding-over-write" href="javascript:window.print()">Print</a> ';
+                echo "&nbsp;&nbsp;";
+                echo '<a class="myReportButton padding-over-write" href="?page=index"> Home </a>';
+                echo "&nbsp;&nbsp;";
+                echo '<a class="mySubmitButton padding-over-write" href="?page=insert"> Insert New  </a>';
+                echo "&nbsp;&nbsp;";
+                echo '<a class="myRedButton padding-over-write" href="?page=logout"> Logout</a>';
             }
         echo "<span> <input type=\"hidden\" id=\"url\" name=\"url\" value=\"$this->url\" /></span></div>";
     }
