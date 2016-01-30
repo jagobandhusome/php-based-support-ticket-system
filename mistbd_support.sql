@@ -3,9 +3,9 @@
 -- http://www.phpmyadmin.net
 --
 -- Host: localhost
--- Generation Time: Jan 28, 2016 at 06:48 AM
+-- Generation Time: Jan 30, 2016 at 02:31 AM
 -- Server version: 5.5.42-37.1
--- PHP Version: 5.4.23
+-- PHP Version: 5.4.31
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 SET time_zone = "+00:00";
@@ -41,7 +41,7 @@ CREATE TABLE IF NOT EXISTS `information` (
   `email` varchar(30) NOT NULL,
   `entry-by` varchar(40) NOT NULL,
   `entrytime` time NOT NULL
-) ENGINE=InnoDB AUTO_INCREMENT=21 DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB AUTO_INCREMENT=27 DEFAULT CHARSET=latin1;
 
 --
 -- Dumping data for table `information`
@@ -57,7 +57,13 @@ INSERT INTO `information` (`id`, `username`, `problem`, `location`, `datetime-lo
 (7, 'Capt Elahi', 'Conference Room Laptop Internet set', 'Admin Bldg', '2016-01-28 20:20:00', 1790198805, 0, '2016-01-28 20:40:00', 'Solved', 'Shome', '', 'r@gmail.com', 'Rashed', '10:15:10'),
 (8, 'Commandant', 'internet check', 'Office', '2016-01-28 08:00:00', 1700000000, 0, '2016-01-28 08:00:00', 'Solved', '', '', 'jewel.rana56@yahoo.com', 'Jewel', '10:10:12'),
 (9, 'Maj Shaharin jerin', 'User & password', 'Polash E4/1', '2016-01-28 23:30:00', 1730027421, 0, '2016-01-28 12:00:00', 'Solved', 'Mannan Khan', 'Solved', 'jewel.rana56@yahoo.com', 'Jewel', '12:15:10'),
-(10, 'Maj Riasat', 'Desktop Computer Restart Automatically', 'Admin Bldg 2nd ', '2016-01-28 14:30:00', 1713371804, 0, '2016-01-28 14:45:00', 'User unavailable', 'Azmol Sir', 'Room Was locked and called user but he told me for  Next Sunday', '', 'Jagobandhu Some', '06:03:51');
+(10, 'Maj Riasat', 'Desktop Computer Restart Automatically', 'Admin Bldg 2nd ', '2016-01-28 14:30:00', 1713371804, 0, '2016-01-28 14:45:00', 'User unavailable', 'Azmol Sir', 'Room Was locked and called user but he told me for  Next Sunday', '', 'Jagobandhu Some', '06:03:51'),
+(21, 'Shibli Sir', 'Cable Tape Connect', 'T-2/9 Floor', '2016-01-28 10:30:00', 1717112517, 0, '2016-01-28 10:40:00', 'Solved', 'Mannan', 'Solved', 'r2@gmail.com', 'Rashidul Hossain', '07:05:10'),
+(22, 'Tower-2', 'Faceplate Problem', '9 Floor/ 10 Flo', '2016-01-28 10:40:00', 1623149414, 0, '2016-01-28 14:40:00', 'Solved', 'Mannan', 'Nazrul sir Room Cable Problem,\r\nin Wall..', 'r2@gmail.com', 'Rashidul Hossain', '07:10:37'),
+(23, 'Jagobandhu Some', 'Laptop IP problem', 'Server Room', '2016-01-29 23:02:00', 1712984961, 337, '2016-01-29 23:02:00', 'Solved', 'Mannan Khan', 'MAC Changed', 'jagobandhusome@gmail.com', 'Jagobandhu Some', '12:13:00'),
+(24, 'Brig Gen Kamal', 'Office Software Problem', 'Bokul 2nd Floor', '2016-01-29 10:00:00', 1, 0, '2016-01-29 10:30:00', 'Work in progress', 'Mannan Khan', 'N/A', '', 'Rashidul Hossain', '10:56:34'),
+(25, 'Mej Ashif', 'User id Disabled', 'Polash E13/2', '2016-01-30 10:50:00', 1769762278, 0, '2016-01-30 11:05:00', 'Solved', 'Mannan Khan', 'Solved', '', 'Rashidul Hossain', '11:08:01'),
+(26, 'Library', 'Fiber has Downed. need a fiber team,', 'Library', '2016-01-30 11:00:00', 1914208028, 0, '2016-01-30 11:10:00', 'Work in progress', 'Mannan Khan', 'Solve will be hurry up', '', 'Rashidul Hossain', '12:15:44');
 
 -- --------------------------------------------------------
 
@@ -140,7 +146,7 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `information`
 --
 ALTER TABLE `information`
-  MODIFY `id` int(5) NOT NULL AUTO_INCREMENT,AUTO_INCREMENT=21;
+  MODIFY `id` int(5) NOT NULL AUTO_INCREMENT,AUTO_INCREMENT=27;
 --
 -- AUTO_INCREMENT for table `status`
 --
