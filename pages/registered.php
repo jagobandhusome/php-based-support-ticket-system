@@ -1,4 +1,9 @@
-<?php require_once("_header.php"); ?>
+<?php
+	Login::restrictFront();
+	require_once("_header.php"); 
+
+?>
+
 <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css">
 			
   <body>

@@ -1,4 +1,5 @@
 <?php  
+Login::restrictFront();
 
 $objForm = new Form();
 $objValid = new Validation($objForm);
@@ -16,7 +17,9 @@ if($objForm->isPost('username')) {
 		'problem-status',
 		'reported',
 		'disposal',
-		'email'
+		'email',
+		'entrytime',
+		'by'
 	);
 
 	$objValid->_required = array(
@@ -34,7 +37,8 @@ if($objForm->isPost('username')) {
 	);
 
 	if($objValid->isValid()) {
-		$objValid->_posts['entrytime'] =time();
+		$objValid->_posts['entrytime'] = time();
+		$objValid->_posts['by'] =  $objUser->getById($_SESSION['id']);
 
 		//print_r($objValid->_posts);
 
