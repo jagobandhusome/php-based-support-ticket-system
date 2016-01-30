@@ -8,6 +8,8 @@ RewriteEngine On
 #RewriteRule ^([a-z]+)$ ?page=insert
 #RewriteRule ^([a-z]+)/$ ?page=insert
 
-RewriteRule ^([a-zA-Z]+)$ ?page=$1
-RewriteRule ^([a-zA-Z]+)/$ ?page=$1
+#RewriteRule ^/page/(.*)([a-zA-Z]+)$ index.php?page=$1
+
+RewriteRule ^([a-zA-Z]+)$ index.php?page=$1
+RewriteRule ^([a-zA-Z]+)/$ index.php?page=$1
 IndexIgnore *

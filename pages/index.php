@@ -28,19 +28,20 @@ require_once("_header.php");
   <body>
     <div class="wrapper">
 		<div class="container">
-			<h1>Welcome To Internet Support System</b></h1>
+			<h1>Welcome To Internet Support Register</b></h1>
 			
 			<form class="form" action="" name="login-form" method="post">
 
 			<span><?php echo $objValid->validate('login'); ?></span>
 
-				<input type="text" name="login_email" autocomplete="off" placeholder="Username"/>
+				<input type="text" name="login_email" autocomplete="on" placeholder="Username"/>
 
 				<input type="password" name="login_password" autocomplete="off" placeholder="Password"/>
 
 					<input type="submit" id="btn_login" class="btn" value="Login" />
 					<!-- <button type="submit" id="login-button">Login</button></a> -->  
 			</form>
+			<div><h3><a class="custom-a-color" href="forgotpassword"> Forgot password ?</a></h3></div>
 
 		</div>
 
