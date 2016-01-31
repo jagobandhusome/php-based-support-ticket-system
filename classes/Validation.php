@@ -15,6 +15,7 @@ class Validation {
 		'already_registered_not_activated'=> "This email is already registered but your account is not activated ! check your inbox",
 		'first_name_length_not_valid' => "You should input between 2 to 20 character in the First Name field !",
 		'last_name_length_not_valid' => "You should input between 2 to 20 character in the Last Name field !",
+		'wrong-email' => "Email not found"
 		);
 
 	public $_errors = array();

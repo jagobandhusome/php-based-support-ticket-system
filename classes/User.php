@@ -24,7 +24,7 @@ class User extends Application{
 
 	public function updateUser($values = null, $id = null){
 		if(!empty($values) && !empty($id)) {
-			if($this->db->update($this->_table2, $values, $id)) {
+			if($this->db->update($this->_table, $values, $id)) {
 				return true;
 			}
 		}
