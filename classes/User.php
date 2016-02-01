@@ -45,9 +45,9 @@ public function addUser($params = null, $username) {
 
 
 
-	public function getByHash($code = null) {
-		if(!empty($code)) {
-			$sql = "SELECT * FROM ".$this->_table." WHERE code='".$code."'";
+	public function getByHash($hash = null) {
+		if(!empty($hash)) {
+			$sql = "SELECT * FROM ".$this->_table." WHERE hash='".$hash."'";
 			return $this->db->fetchOne($sql);
 		}
 	}
@@ -68,17 +68,18 @@ public function addUser($params = null, $username) {
 		}
 	}
 
-	public function getByEmailNotActivated($email = null){
+
+	/*public function getByEmailNotActivated($email = null){
 		if(!empty($email)) {
 			$sql = "SELECT `id` FROM `{$this->_table2}` WHERE `email` = '".$this->db->escape($email)."' 
 			AND `active` = '1'";
 			return $this->db->fetchOne($sql);
 		}
 
-	}
+	}*/
 
 	public function getUsers(){
-		$sql  = "SELECT * FROM ".$this->_table2."";
+		$sql  = "SELECT * FROM ".$this->_table."";
 		return $this->db->fetchAll($sql);
 	}
 	

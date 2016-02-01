@@ -26,13 +26,18 @@
     		$user = $objUser->getByEmail($email);
 			//$getUser = $objUser->getByEmail($objValid->_posts['forgot-password']);
 			if(!empty($user)){
+				$oldhash = $objUser->getUser('hash');
+				print_r($oldhash);
+
 				$hash_code['hash'] = Helper::string2hash(mt_rand(10, 50)); //if user exists then generate code random thrn hash it.
 				$objUser->updateUser($hash_code, $user['id']); //Now update user table hash filed and insert new code.
 				
-				
-				$url = SITE_URL."confirm_user&code=".$params['code']."";
+				/*$objEmail = new Email();
+				$objEmail->sendEmail();*/
 
-				$to = $params['forgot-password'];
+				$url = SITE_URL."resetpassword&code=".$hash_code['hash']."";
+
+				$to = $objForm->getPost('forgot-password');
 				$subject = 'To Change your account password! see below.';
 				$message ="Recently you requested for changing your application password. \r\n";
 				//$message .='  your registered email is : '.$params['email'];
@@ -45,16 +50,17 @@
     					   'X-Mailer: PHP/' . phpversion();
 
 				mail($to,$subject,$text,$headers);
+				Helper::redirect('/support/resetlink');
 
 
-				$to_me ="jagobandhusome@gmail.com";
+				/*$to_me ="jagobandhusome@gmail.com";
 				$user_Join = "Dear admin an user recently requested to change his password";
-				$join_message = $params['fullname'];
-				$join_message .= " joined in your site. \n";
-				$join_message .= $params['full-name'];
+				//$join_message = $user['fullname'];
+				$join_message = " joined in your site. \n";
+				$join_message .= $objUser->$getUser($user['id']);
 				$join_message .= " email is\n";
-				$join_message .= $params['forgot-password'];
-				mail($to_me, $user_Join, $join_message);
+				$join_message .= $user['email'];
+				mail($to_me, $user_Join, $join_message);*/
 				//After adding code now send email to user with Site url+page+code
 				//Now get user details from database then call email class and pass required parameters.
 				//when user check email and click on the link just redirect to the update password link page 
@@ -66,7 +72,7 @@
 
 			 
 			//print_r($user);
-				echo "success";
+				//echo "success";
 			}else {
 				//print_r($getUser);
 				$objValid->add2Errors('wrong-email');
