@@ -35,7 +35,7 @@
 				/*$objEmail = new Email();
 				$objEmail->sendEmail();*/
 
-				$url = SITE_URL."resetpassword&code=".$hash_code['hash']."";
+				$url = SITE_URL."?page=resetpassword&code=".$hash_code['hash']."";
 
 				$to = $objForm->getPost('forgot-password');
 				$subject = 'To Change your account password! see below.';
