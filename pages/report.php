@@ -12,7 +12,7 @@
 
        <?Php
        $objApplication = new Application();
-       $tb = "SELECT * FROM `information`";
+       $tb = "SELECT * FROM `information` ORDER BY `id` DESC";
 
        $gridview = new GridView($objApplication->db->_dbcon,$objApplication->db->escape($tb));
         

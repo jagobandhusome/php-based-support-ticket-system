@@ -3,119 +3,38 @@
 class GridView{
    
     public $conn;
-
     private $styleID = "";
-
     private $allowPaging = true;
-
-    private $rowsPerPage = 20;
-    /**
-     * @var Number of rows to show. Default 10
-     */
-    private $perPageValues = array();
-    /**
-     * @var current page number, if paging is enabled
-     */
-    private $page_no = 1;
-    /**
-     * @var boolean to enable sorting
-     */
-    private $allowSorting = false;
-    /**
-     * @var string contains the caption of the table
-     */
-    private $gridCaption = "";
-    /**
-     * @var string contains the SQL query to be executed
-     */
-    private $SQL_query;
-    /**
-     * @var string contains the result of the executed query
-     */
-    private $result;
-    /**
-     * @var two-dimensional array containing all the required properties for the table
-     * 
-     */
-    private $gridProperties;
-    /**
-     * @var string contains the style class for the page nos div
-     */
+    private $rowsPerPage = 20;   
+    private $perPageValues = array();   
+    private $page_no = 1;    
+    private $allowSorting = false;   
+    private $gridCaption = "";   
+    private $SQL_query;  
+    private $result;  
+    private $gridProperties;  
     private $pagenos_style_class;
-    /**
-     * @var string cellpadding table parameter
-     */
     private $cellPadding = "";
-    /**
-     * @var string cellspacing table parameter
-     */
     private $cellSpacing = "";
-    /**
-     * @var string whether to sort the table as ascending or descending
-     */
     private $sortDir = "ASC";
-    /**
-     * @var string coloumn to sort
-     */
     private $sortby = "";
-    /**
-     * @var string css class to apply after sorting
-     */
     private $sortClass = "sorting";
-    /**
-     * @var string self url
-     */
     private $url = "";
-    /**
-     * @var string search query
-     */
     private $q = "";
-    /**
-     * @var string coloumn to search
-     */
     private $search_col;
-    /**
-     * @var boolean whether to allow searching
-     */
     private $allowSearch;
-    /**
-     *
-     * @var string MySQL error to show in case of error
-     */
     private $sqlErrMsg;
-    /**
-     *
-     * @var boolean whether to show the error message from mysql_error()
-     */
     private $show_mysql_error;
-    /**
-     *
-     * @var string message to show if no rows found...
-     */
     private $noRowsFoundMsg = "No rows found, so i am exiting";
-    
     private $setPrintPage = FALSE;
-
-    /**
-     *
-     * @var int to store number of pages
-     */
     private $pageCount;
-    /**
-     * @access public
-     * @param $conn object for MySQL connection
-     * @param $SQL_query string MySQl query to be executed
-     */
+
     function __construct($conn,$SQL_query) {
         $this->conn = $conn;
         $this->SQL_query = $SQL_query;
         $this->url = $_SERVER['PHP_SELF'];
     }
 
-    /**
-     *
-     * @param $styleID css style id to use
-     */
     public function setStyleID($styleID) {
         $this->styleID = $styleID;
     }
@@ -150,25 +69,7 @@ class GridView{
     public function setPrintPage($value){
         $this->setPrintPage = $value;
     }
-    /**
-     *
-     * @param $gridProperties two-dimensional array containing all the required properties for the table
-     * @example $gridProperties = array(
-     * array("table header","MySQL coloumn name",Type::link,"url for link null otherwise"),
-     * array("FirstName","FN",Type::link,"www.{0}{1}.com:LastName,FirstName:{FirstName}"),
-     * array("LN","LastName",Type::Label,""),
-     * array("email","email",Type::Label,""),
-     * array("phone","phone",Type::Label,""),
-     * array("blog","blog",Type::Label,"::myblog"),
-     * array("comments","comments","Type::Label",""),
-     * array("boolean","bool","Type::CheckBox","")
-     * );
-     *Type::Link
-     *case 1: www.{0}{1}.com:LastName,FirstName:{FirstName} where {0}{1} will be substituted with the sql coloumns LastName
-     * ,FirstName and will be hyperlinked to sql coloumn value FirstName
-     *case 2: ::myblog
-     * in this scenario he text "myblog" will be linked with the url from the sql coloumn specified as the second element of the array
-     */
+   
     public function setGridProperties($gridProperties) {
         $this->gridProperties = $gridProperties;
     }
@@ -182,11 +83,6 @@ class GridView{
         $this->noRowsFoundMsg = $noRowsFoundMsg;
     }
 
-
-    /**
-     *This function is responsible for rendering the table. <br />
-     * This function should be called after setting all the parameters.
-     */
     public function show() {
         $pg_sql = "";
         $sort_sql = "";
@@ -352,7 +248,7 @@ class GridView{
             echo "Show <select>";
             for($i=0;$i<count($this->perPageValues);$i++) {
                 $selected = $this->perPageValues[$i] == $this->rowsPerPage?"selected=\"selected\"":"";
-                echo "<option value=\"$this->url?pageSize=\" $selected >".$this->perPageValues[$i]."</option>";
+                echo "<option value=\"$this->url?page=report&pageSize=\" $selected >".$this->perPageValues[$i]."</option>";
             }
             echo "</select>entries";
         }
