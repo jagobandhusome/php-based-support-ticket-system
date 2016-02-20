@@ -9,26 +9,41 @@
 			$user = $objUser->getByHash($code);
 
 			if(!empty($user) && $user['hash'] == $code) {
-				//if ($user['hash']=='0') {
-					//echo "Invalid reset link!";
-					//header('Refresh: 3;forgotpassword');
-				/*}else{*/
-					$values = array(
+				
+				$values = array(
 						'hash' => 'r'
-					);	
+					);
 
-					if ($objUser->updateUser($values, $user['id'])){
-						echo "Your password changed successfully";
+				$objForm = new Form();
+							
+				if ($objForm->isPost('password')) {
+						$objUser->updateUser($values, $user['id']);
+						echo 'Your password changed successfully';
 						//Helper::redirect('?page=index');
-						header('Refresh: 4;index');
-					}
-			} else {
+						header('Refresh: 4;index');			
+				} 
+					
+				?>
+					<div class="custom-popup">
+						<form name="password-reset-form" action="" method="POST">
+							<label for="password"></label>Please input your new password
+							<input type="text" name="password" required/>
+							<input type="submit" name="submit" value="submit"/>							
+						</form>
+						
+						
+					</div>
+
+				<?php	
+
+					
+			}else{
 				echo "Sorry this is not related to our site";
 				header('Refresh: 3; index');
 			}
-		}else{
+		}/*else{
 			echo "Invalid try!";
-		}
+		}*/
 
 
 	?>
