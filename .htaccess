@@ -10,6 +10,6 @@ RewriteEngine On
 
 #RewriteRule ^/page/(.*)([a-zA-Z]+)$ index.php?page=$1
 
-RewriteRule ^([a-zA-Z]+)$ index.php?page=$1&code=$2
-RewriteRule ^([a-zA-Z]+)/$ index.php?page=$1&code=$2
+#RewriteRule ^([a-zA-Z]+)$ index.php?page=$1&code=$2
+#RewriteRule ^([a-zA-Z]+)/$ index.php?page=$1&code=$2
 IndexIgnore *

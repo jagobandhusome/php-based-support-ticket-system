@@ -1,0 +1,208 @@
+<?php  
+Login::restrictFront();
+
+
+$objForm = new Form();
+$objValid = new Validation($objForm);
+$objUser = new User();
+
+$presentUser = $objUser->getById($_SESSION['id']);
+
+if($objForm->isPost('username')) {
+	$objValid->_expected = array(
+		'username',
+		'problem',
+		'location',
+		'datetime-local',
+		'mnumber',
+		'intercom',
+		'datetime-local-solve',
+		'problem-status',
+		'reported',
+		'disposal',
+		'email'
+	);
+
+	$objValid->_required = array(
+		'username',
+		'problem',
+		'location',
+		'datetime-local',
+		'mnumber',
+		'datetime-local-solve',
+		'problem-status'
+	);
+
+	/*$objValid->_special = array(
+		'email' => 'email'
+	);*/
+
+	if($objValid->isValid()) {
+		$objValid->_posts['entry-by'] = $presentUser['full-name'];
+		$objValid->_posts['entrytime'] = date("h:i:sa");
+		
+
+		//print_r($objValid->_posts);
+
+		
+		if($objUser->addUser($objValid->_posts, $objForm->getPost('username'))) {			
+			Helper::redirect('/support/inserted');
+		} else {
+			echo "Error";
+		}
+	}
+
+}
+?>
+
+
+
+<?php require_once("_header.php");?>
+
+
+		
+
+	    <div class="wrapper">
+			<ul class="bg-bubbles">
+				<li></li>
+				<li></li>
+				<li></li>
+				<li></li>
+				<li></li>
+				<li></li>
+				<li></li>
+				<li></li>
+				<li></li>
+				<li></li>
+			</ul><div class="logged-in-as myButton">
+				<?php echo 'You are logged in as: '.$presentUser['full-name'];?>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="logout" class="myRedButton">Logout</a></div>
+			<div class="container">
+				
+				<form action="" method="post" name="insert-complain" enctype="multipart/form-data">		    
+				    <table align="centre">
+					    <tr>
+					        <td>
+					          <label for="username"><span><font size="5em" color="red">*</font></span>
+					           User Name:
+					          </label>
+					          <br />
+					          <input type="text" id="username" name="username" placeholder="Write user name here" value="<?php echo $objForm->stickyText('username'); ?>" autofocus="autofocus" required/>
+					        </td>
+
+
+					        <td>
+					          <label for="problem"><span><font size="5em" color="red">*</font></span>
+					           Password:
+					          </label>
+					          <br />
+					          <input type="text" id="problem" name="problem" value="<?php echo $objForm->stickyText('problem'); ?>" placeholder="Write problem details here" required />
+					        </td>
+
+
+					        <td>
+					          <label for="location"><span><font size="5em" color="red">*</font></span>
+					            Active:
+					          </label>
+					          <br />
+					          <input type="text" id="location" name="location" value="<?php echo $objForm->stickyText('location'); ?>" placeholder="Like Shapla/Palash" required/>
+					        </td>
+					    </tr>
+
+					    <tr>
+					        <td>
+					          <label for="datetime-local"><span><font size="5em" color="red">*</font></span>
+					            Email:	
+					          </label>
+					          <br />
+					          <input type="datetime-local" id="datetime-local" value="<?php echo $objForm->stickyText('datetime-local'); ?>" name="datetime-local" required/>
+					        </td>
+
+					        <td>
+					          <label for="mnumber"><span><font size="5em" color="red">*</font></span>
+					            Mobile Number:
+					          </label>
+					          <br />
+					          <input type="number" id="mnumber" name="mnumber" value="<?php echo $objForm->stickyText('mnumber'); ?>" maxlength="14" min="0" max="1000000000000" step="1" required />
+					        </td>
+
+					        <td>
+					          <label for="intercom"><span><font size="5em" color="white">*</font></span>
+					            Designation:
+					          </label>
+					          <br />
+					          <input type="number" id="intercom" name="intercom" value="<?php echo $objForm->stickyText('intercom'); ?>" maxlength="4"/>
+					        </td>
+					    </tr>
+
+				    	<tr>
+					        <td>
+					        	<label for="datetime-local-solve"><span><font size="5em" color="red">*</font></span>
+					            Category:	
+					        	</label>
+					        	<br />
+					        	<input type="datetime-local" id="datetime-local" value="<?php echo $objForm->stickyText('datetime-local-solve'); ?>" name="datetime-local-solve" required/>
+					        </td>
+
+
+					    	<td>
+					        	<label for="problem-status"><span><font size="5em" color="red">*</font></span>
+					            	Full Name:
+					        	</label>
+					        	<br />
+					        	<?php echo $objForm->getCoutriesSelect(1);?>
+						       
+					        </td>
+					        
+				        	<!-- <td>
+					          <label for="reported"><span><font size="5em" color="red"></font></span>
+					            Reported to:
+					          </label>
+					          <br />
+					          <input type="text" id="reported" name="reported" value="<?php echo $objForm->stickyText('reported'); ?>"/>
+					        </td> -->
+				        </tr>
+
+				        <!-- <tr>
+
+				        	<td>
+				        		<label for="email">
+					            	Email:
+					        	</label>
+					          <br />
+					          <input type="email" id="email" name="email" placeholder="Email address of user if any" value="<?php echo $objForm->stickyText('email'); ?>"/>
+				        	</td>
+
+				        	<td>
+				        		<label for="disposal">
+					            	Disposal:
+					        	</label>
+					          <br />
+					          <textarea id="disposal" class="custom-td" name="disposal" value="<?php echo $objForm->stickyText('disposal'); ?>"></textarea>
+				        	</td>				        	
+				        </tr> -->
+
+				        <tr>
+					        <td>
+					        	  <input class="mySubmitButton" type="submit" value="Add User" />
+					        </td>
+					        <td>
+					        	  <input class="myRedButton" type="reset" value="Reset" />
+					       	</td>
+					       	<!-- <td>			     
+							      <input class="myReportButton" type="button" value="View Report"  onclick="window.location.href='report'"/>
+							</td> -->
+
+				        </tr>
+				        
+
+
+					</table>
+		  		</form>
+			</div>
+		</div>	
+	</div>
+    <script src='http://cdnjs.cloudflare.com/ajax/libs/jquery/2.1.3/jquery.min.js'></script>
+    <script src="js/index.js"></script>
+
+
+<?php include_once("_footer.php");	?>
