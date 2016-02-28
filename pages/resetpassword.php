@@ -8,37 +8,54 @@
 			$objUser = new User();
 			$user = $objUser->getByHash($code);
 
-			if(!empty($user) && $user['hash'] == $code) {
-				//if ($user['hash']=='0') {
-					//echo "Invalid reset link!";
-					//header('Refresh: 3;forgotpassword');
-				/*}else{*/
-					$values = array(
-						'hash' => 'r'
-					);	
+			if(!empty($user) && $user['hash'] == $code) {				
 
-					if ($objUser->updateUser($values, $user['id'])){
-						echo "Your password changed successfully";
-						//Helper::redirect('?page=index');
-						header('Refresh: 4;index');
-					}
-			} else {
+				$objForm = new Form();
+							
+				if ($objForm->isPost('password') && $objForm->isPost('password2') 
+				&& $objForm->getPost('password') == $objForm->getPost('password2')){
+
+					$new_password = Helper::string2hash($objForm->getPost('password'));
+						
+					$values = array();
+						$values['hash'] = 'r';
+						$values['password'] = $new_password;
+
+						$objUser->updateUser($values, $user['id']);
+						Helper::redirect('/support/reseted');	
+				} 
+					
+				?>
+
+					<div class="custom-popup">
+							<form name="password-reset-form" id="new_message" action="" method="POST">
+								<p align="center"><label for="password">Please enter your new password</label></p>
+								<input type="password" name="password" required/>
+								<p align="center">Enter your new password again</p>
+								<input type="password" name="password2" required/>
+								<input type="submit" name="submit" id="message_submit" value="submit"/>	
+							</form>				
+					</div>
+
+				<?php	
+
+					
+			}else{
 				echo "Sorry this is not related to our site";
-				header('Refresh: 3; index');
+				header('Refresh: 10; index');
 			}
-		}else{
-			echo "Invalid try!";
 		}
 
 
 	?>
 			
   <body>
-    <div class="wrapper">
+	<div class="wrapper">
 		<div class="container">
 	
 
-			<div><h3><a class="custom-a-color" href="index"> Go to login page</a></h3></div>
+			<div>
+			<h3><a class="custom-a-color" href="index"> Go to login page</a></h3></div>
 			
 
 		</div>
@@ -56,8 +73,8 @@
 			<li></li>
 		</ul>
 	</div>
-    <script src='scripts/jquery-1.12.0.min.js'></script>
-    <script src="js/index.js"></script>
+	<script src='scripts/jquery-1.12.0.min.js'></script>
+	<script src="js/index.js"></script>
 
 	
 <?php require_once("_footer.php"); ?>

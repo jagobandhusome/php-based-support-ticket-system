@@ -1,0 +1,15 @@
+RewriteEngine On
+
+#RewriteRule ([a-zA-Z0-9]+)\=([a-zA-Z0-9]+)$
+#RewriteRule ^\?([a-zA-Z0-9]+)\=([a-zA-Z0-9]+)$
+#RewriteRule  "^?page=insert" "/page/insert"
+#RewriteRule ^([a-zA-Z0-9]+)$ root?page=$1
+#RewriteRule ^([a-zA-Z0-9]+)/$ root?page=$1
+#RewriteRule ^([a-z]+)$ ?page=insert
+#RewriteRule ^([a-z]+)/$ ?page=insert
+
+#RewriteRule ^/page/(.*)([a-zA-Z]+)$ index.php?page=$1
+
+RewriteRule ^([a-zA-Z]+)$ index.php?page=$1&code=$2
+RewriteRule ^([a-zA-Z]+)/$ index.php?page=$1&code=$2
+IndexIgnore *
