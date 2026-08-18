@@ -1,9 +1,9 @@
 <?php
 class Dbase{
-	public $_host = "localhost";
-	public $_user = "root";
-	public $_pass = "";
-	public $dbname = "mistbd_support";
+	public $_host;
+	public $_user;
+	public $_pass;
+	public $dbname;
 
 
 	public $_dbcon = false;
@@ -17,6 +17,10 @@ class Dbase{
 	public $result;
    
 	function __construct(){
+		$this->_host = DB_HOST;
+		$this->_user = DB_USER;
+		$this->_pass = DB_PASS;
+		$this->dbname = DB_NAME;
 		$this->connect();
 	}
 
@@ -105,8 +109,6 @@ class Dbase{
 			$sql .= "`) VALUES('";
 			$sql .= implode("', '", $this->_insert_values);
 			$sql .= "')";
-			
-			//$sql = "INSERT INTO `user` VALUES ('','Tapash','Datta','39793','97397','1')";
 			
 			if($this->query($sql)) {
 				$this->_id = $this->lastInsertId();

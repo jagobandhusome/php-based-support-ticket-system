@@ -41,7 +41,7 @@ if($objForm->isPost('username')) {
 
 		
 		if($objUser->addUser($objValid->_posts, $objForm->getPost('username'))) {			
-			Helper::redirect('/support/inserted');
+			Helper::redirect('/inserted');
 		} else {
 			echo "Error";
 		}
@@ -92,19 +92,9 @@ if($objForm->isPost('username')) {
 					          <br />
 					          <input type="text" id="full-name" list="name" name="full-name" placeholder="Write Full Name here" required />
 								  <datalist id="name">
-								    <option value="Jagobandhu Some">
-								    <option value="Mannan Khan">
-								    <option value="Jafour Sadek">
-								    <option value="Arif Hossain">
-								    <option value="Azmol Hossain">
-								    <option value="Raziul Islam">
-								    <option value="Jewel Rana">
-								    <option value="Rashidul Hossain">
-								    <option value="Mohammad Ali">
-								    <option value="Sharif">
-								    <option value="H.K Pavel">
-								    <option value="Mazaharul Islam">
-								    <option value="Mohammad Salahuddin">
+								    <option value="Admin User">
+								    <option value="Support Agent">
+								    <option value="Technician">
 								  </datalist> 
 					        </td>
 

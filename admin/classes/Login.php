@@ -1,8 +1,8 @@
 <?php
 class Login{
 
-	public static $_login_page_front = "/support/admin/index";
-	public static $_dashboard_front = "/support/admin/insert";
+	public static $_login_page_front = "/admin/index";
+	public static $_dashboard_front = "/admin/insert";
 	public static $_login_front = "id";
 	public static $_valid_login = "valid";
 	public static $_referrer = "refer";

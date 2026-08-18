@@ -6,7 +6,7 @@
 <html >
 	<head>
     	<meta charset="UTF-8">
-    	<title>MIST Internet Complaint Rigister</title>
+    	<title>Support Ticket System</title>
      	<link rel="stylesheet" href="css/style.css">
      	<link rel="stylesheet" href="css/form.css">    
   	</head>

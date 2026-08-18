@@ -46,7 +46,7 @@ if($objForm->isPost('username')) {
 
 		
 		if($objUser->addUser($objValid->_posts, $objForm->getPost('username'))) {			
-			Helper::redirect('/support/inserted');
+			Helper::redirect('/inserted');
 		} else {
 			echo "Error";
 		}

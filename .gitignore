@@ -1,0 +1,7 @@
+inc/db_config.local.php
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.sql.bak

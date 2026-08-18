@@ -1,0 +1,15 @@
+<?php
+debug_backtrace() || die ('Direct access not permitted');
+
+define('DB_HOST', 'localhost');
+define('DB_USER', 'root');
+define('DB_PASS', '');
+define('DB_NAME', 'support_tickets');
+define('MAIL_FROM', 'noreply@example.com');
+
+// Empty string if the app is at http://localhost:8080/
+// Use '/support' only if the folder is served as http://localhost/support/
+define('SITE_BASE', '');
+
+// Set true only on your PC. Enables pages/hashGenerator.php
+define('DEBUG_LOCAL', true);

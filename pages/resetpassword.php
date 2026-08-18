@@ -22,7 +22,7 @@
 						$values['password'] = $new_password;
 
 						$objUser->updateUser($values, $user['id']);
-						Helper::redirect('/support/reseted');	
+						Helper::redirect('/reseted');	
 				} 
 					
 				?>

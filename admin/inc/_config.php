@@ -3,12 +3,14 @@ debug_backtrace() || die ('Direct access not permitted');
 if(!isset($_SESSION)){
 	session_start();
 }
+require_once dirname(dirname(__DIR__)) . DIRECTORY_SEPARATOR . 'inc' . DIRECTORY_SEPARATOR . 'db_config.php';
 //Set directory separator
 defined("DS") 
 	|| define("DS", DIRECTORY_SEPARATOR);
-//Site URL
+$host = isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : 'localhost';
+$https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off');
 defined("SITE_URL") 
-	|| define("SITE_URL", "http://".$_SERVER["SERVER_NAME"]);
+	|| define("SITE_URL", ($https ? "https://" : "http://").$host.SITE_BASE);
 //Set directory separator
 defined("PS") 
 	|| define("PS", PATH_SEPARATOR);
